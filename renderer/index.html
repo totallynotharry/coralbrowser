@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Coral Browser</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="theme-nord">
+    <aside class="sidebar">
+      <div class="brand">🪸 Coral Browser</div>
+      <div class="tab-controls">
+        <button id="newTabBtn">+ New Tab</button>
+        <button id="groupTabBtn">Group</button>
+      </div>
+      <ul id="tabList"></ul>
+      <div class="tools">
+        <button id="toggleNotesBtn">Notes</button>
+        <button id="takeShotBtn">Screenshot</button>
+        <button id="pipBtn">PiP</button>
+        <button id="downloadBtn">Video DL</button>
+      </div>
+      <div class="theme-panel">
+        <label>Theme
+          <select id="themeSelect">
+            <option value="nord">Nord</option>
+            <option value="dracula">Dracula</option>
+            <option value="retro">Retro</option>
+            <option value="solarized">Solarized</option>
+          </select>
+        </label>
+        <label>Accent <input type="color" id="accentPicker" value="#00b3ff" /></label>
+        <button id="setWallpaperBtn">Set Wallpaper / Video</button>
+      </div>
+    </aside>
+
+    <main class="main-shell">
+      <header class="omnibar">
+        <input id="urlInput" placeholder="Search or enter URL" />
+        <button id="goBtn">Go</button>
+        <button id="backBtn">←</button>
+        <button id="forwardBtn">→</button>
+        <button id="refreshBtn">⟳</button>
+      </header>
+
+      <section id="webviews" class="webview-area"></section>
+
+      <section class="bottom-panel">
+        <div id="notesPanel" class="notes hidden">
+          <h3>Markdown Notes</h3>
+          <textarea id="notesInput" placeholder="# Notes"></textarea>
+          <div id="notesPreview"></div>
+        </div>
+        <div id="summaryPanel" class="summary">
+          <h3>AI Summarizer</h3>
+          <label>Provider
+            <select id="summaryProvider">
+              <option value="openai">OpenAI-compatible</option>
+              <option value="ollama">Ollama</option>
+              <option value="anthropic">Anthropic-compatible</option>
+            </select>
+          </label>
+          <input id="summaryEndpoint" placeholder="Endpoint URL" value="http://localhost:11434/api/generate" />
+          <input id="summaryModel" placeholder="Model (e.g. llama3.1)" value="llama3.1" />
+          <textarea id="summaryPrompt" placeholder="Paste article text to summarize"></textarea>
+          <button id="runSummaryBtn">Summarize</button>
+          <pre id="summaryOutput"></pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
