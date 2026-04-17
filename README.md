@@ -50,6 +50,7 @@ A GitHub Actions workflow is included at `.github/workflows/release.yml`.
   - macOS: `.dmg`
   - Linux: `.deb`
 - Artifacts are published to the GitHub **Releases** section via `electron-builder`.
+- Ensure GitHub Actions has `contents: write` permission (already set in workflow) so upload/publish can succeed.
 
 This uses `electron-builder` targets for:
 - Windows: NSIS
