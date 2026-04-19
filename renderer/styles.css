@@ -1,0 +1,93 @@
+:root {
+  --bg: #2e3440;
+  --bg-soft: #3b4252;
+  --fg: #eceff4;
+  --muted: #d8dee9;
+  --accent: #00b3ff;
+}
+
+* { box-sizing: border-box; }
+body, html { margin: 0; padding: 0; width: 100%; height: 100%; font-family: Inter, Segoe UI, sans-serif; }
+#app { display: flex; height: 100vh; color: var(--fg); background: var(--bg); }
+
+.sidebar {
+  width: 290px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: rgba(0,0,0,0.3);
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+.brand { font-weight: 700; }
+#tabList { list-style: none; margin: 0; padding: 0; overflow: auto; max-height: 40vh; }
+#tabList li {
+  padding: 8px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: rgba(255,255,255,0.04);
+}
+#tabList li.active { border-color: var(--accent); }
+
+button, select, input, textarea {
+  background: var(--bg-soft);
+  color: var(--fg);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  padding: 8px;
+}
+button { cursor: pointer; }
+button:hover { border-color: var(--accent); }
+
+.main-shell { flex: 1; display: flex; flex-direction: column; position: relative; }
+.omnibar { display: flex; gap: 6px; padding: 8px; background: rgba(0,0,0,0.25); }
+#urlInput { flex: 1; }
+.webview-area { flex: 1; position: relative; }
+webview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+}
+webview.active { display: flex; }
+
+.bottom-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  height: 34vh;
+  padding: 8px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+.notes, .summary {
+  background: rgba(0,0,0,0.25);
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#notesInput, #summaryPrompt { min-height: 110px; }
+#notesPreview, #summaryOutput {
+  min-height: 80px;
+  overflow: auto;
+  background: rgba(255,255,255,0.04);
+  border-radius: 6px;
+  padding: 6px;
+}
+.hidden { display: none; }
+
+.theme-dracula { --bg: #282a36; --bg-soft: #44475a; --fg: #f8f8f2; --muted: #bd93f9; }
+.theme-retro { --bg: #111111; --bg-soft: #2d2d2d; --fg: #00ff66; --muted: #c6ffc6; }
+.theme-solarized { --bg: #002b36; --bg-soft: #073642; --fg: #93a1a1; --muted: #839496; }
+
+.wallpaper-layer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.35;
+  object-fit: cover;
+}
